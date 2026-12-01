@@ -19,6 +19,10 @@ app.get("/",(req,res) => {
     res.json(tasks);
 });
 
+app.get("/health", (req,res) => {
+    res.json({ok: true, time: new Date().toISOString()});
+});
+
 app.listen(3000, () => console.log("Listening on http://localhost:3000"));
 
 // route params

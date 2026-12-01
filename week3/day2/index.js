@@ -23,6 +23,21 @@ app.get("/health", (req,res) => {
     res.json({ok: true, time: new Date().toISOString()});
 });
 
+app.get("/tasks/:id", (req,res) => {
+    const id = Number(req.params.id);
+
+    if (Number.isNaN(id)) {
+        return res.status(400).json({error: "id must be a number"});
+    }
+
+    const task = tasks.find(t => t.id === id);
+    if(!task) {
+        return res.status(404).json({error:`Task ${id} not found`});
+    }
+
+    res.json(task);
+});
+
 app.listen(3000, () => console.log("Listening on http://localhost:3000"));
 
 // route params

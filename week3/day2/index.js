@@ -38,15 +38,18 @@ app.get("/tasks/:id", (req,res) => {
     res.json(task);
 });
 
+app.get("/tasks", (req,res) => {
+    const {status,priority} = req.query;
+    let result = tasks;
+    if(status) result = result.filter(t => t.status === status);
+    if(priority) result = result.filter(t => t.priority === priority);
+    res.json(result);
+});
+
+
 app.listen(3000, () => console.log("Listening on http://localhost:3000"));
 
-// route params
-app.get("/tasks/:id",(req,res) => {
-    const id = Number(req.params.id);
-    const task = tasks.find(t=> t.id ===id);
-    if(!task) return res.status(404).json({error: `Task ${id} not found`});
-    res.json(task);
-})
+
 
 // query strings used to filter or shape a list
 

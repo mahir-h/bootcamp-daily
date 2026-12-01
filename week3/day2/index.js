@@ -39,25 +39,26 @@ app.get("/tasks/:id", (req,res) => {
 });
 
 app.get("/tasks", (req,res) => {
-    const {status,priority} = req.query;
+    const {status,priority,q,sort} = req.query;
     let result = tasks;
+
     if(status) result = result.filter(t => t.status === status);
     if(priority) result = result.filter(t => t.priority === priority);
+
+    if(q){
+        result = result.filter(t => 
+            t.title.toLowerCase().includes(q.toLowerCase())
+        );
+    }
+
+    if(sort=== "title"){
+        result = [...result].sort((a,b)=> a.title.localeCompare(b.title));
+    }
+
     res.json(result);
 });
 
 
 app.listen(3000, () => console.log("Listening on http://localhost:3000"));
 
-
-
-// query strings used to filter or shape a list
-
-app.get("/tasks", (req,res) => {
-    const {status,priority} = req.query;
-    let result = tasks;
-    if(status) result = result.filter(t => t.status === status);
-    if(priority) result = result.filter(t => t.priority === priority);
-    res.json(result);
-});
 

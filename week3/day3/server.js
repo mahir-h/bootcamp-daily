@@ -45,6 +45,31 @@ app.post("/tasks", requireTitle , (req,res) => {
     res.status(201).json(newTask);
 });
 
+app.get('/tasks/:id', (req,res,next) => {
+    const task = tasks.find(t => t.id === Number(req.params.id));
+
+    if(!task){
+        const err = new Error('Task not found');
+        err.status = 404;
+        return next(err);
+    }
+
+    res.json(task);
+});
+
+app.get("/boom", () => {
+    throw new Error("Kaboom");
+});
+
+app.use((req,res) => {
+    res.status(404).json({error: 'Route not found'});
+});
+
+app.use((err,req,res,next) => {
+    res.status(err.status || 500).json({error: err.message});
+});
+
+
 app.listen(3000, () => {
     console.log('Server running at http://localhost:3000');
 });

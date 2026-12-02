@@ -15,11 +15,34 @@ function logger(req,res,next){
     next();
 }
 
+function requireTitle(req,res,next){
+    const title = req.body?.title;
+
+    if(!title || title.trim() === ""){
+        return res.status(400).json({error: 'title is required'});
+    }
+
+    next();
+}
+
+
 app.use(express.json());
 app.use(logger);
 
+
 app.get("/tasks", (req,res) => {
     res.json(tasks);
+});
+
+app.post("/tasks", requireTitle , (req,res) => {
+    const newTask = {
+        id: tasks.length + 1,
+        title: req.body.title,
+        status: 'todo'
+    };
+
+    tasks.push(newTask);
+    res.status(201).json(newTask);
 });
 
 app.listen(3000, () => {

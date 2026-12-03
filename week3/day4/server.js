@@ -26,9 +26,15 @@ app.get("/tasks/:id", (req, res) => {
 
 // create a new task
 app.post("/tasks", (req,res) => {
-    const {title} = req.body;
+    const {title, status} = req.body;
+    const allowed = ['todo','doing','done'];
+
     if(!title) return res.status(400).json({error: 'title is required'});
-    const task = {id: nextId++, title, status: 'todo'};
+    if(status && !allowed.includes(status)) {
+        return res.status(400).json({error: 'status must be todo,doing or done'});
+    }
+    
+    const task = {id: nextId++, title, status: status || 'todo'};
     tasks.push(task);
     res.status(201).json(task);
 });

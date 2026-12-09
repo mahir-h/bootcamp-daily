@@ -5,8 +5,10 @@ let tasks = [
 
 let nextId = 3;
 
-function getAll(){
-    return tasks;
+function getAll({status} = {}){
+    if(!status) return tasks;
+
+    return tasks.filter(t => t.status === status);
 }
 
 function getById(id){

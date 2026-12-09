@@ -19,7 +19,7 @@ function create({title, status= 'todo'}){
     return task;
 }
 
-function update(id,change){
+function update(id,changes){
     const task = tasks.find(t => t.id === id);
     if(!task) return null;
 
@@ -30,7 +30,7 @@ function update(id,change){
 }
 
 function remove(id){
-    const index = tasks.findIndex(t => ti.id === id);
+    const index = tasks.findIndex(t => t.id === id);
     if(index === -1) return null;
 
     const [deleted] = tasks.splice(index,1);

@@ -1,8 +1,9 @@
 let tasks = [
-    {id:1, title: "Write README", status: 'todo'}
+    {id:1, title: "Write README", status: 'todo'},
+    {id:2, title: "Setup Express", status: 'done'},
 ];
 
-let nextId = 2;
+let nextId = 3;
 
 function getAll(){
     return tasks;
@@ -18,4 +19,22 @@ function create({title, status= 'todo'}){
     return task;
 }
 
-module.exports = {getAll, getById, create};
+function update(id,change){
+    const task = tasks.find(t => t.id === id);
+    if(!task) return null;
+
+    if(changes.title !== undefined) task.title = changes.title;
+    if(changes.status !== undefined) task.status = changes.status;
+
+    return task;
+}
+
+function remove(id){
+    const index = tasks.findIndex(t => ti.id === id);
+    if(index === -1) return null;
+
+    const [deleted] = tasks.splice(index,1);
+    return deleted;
+}
+
+module.exports = {getAll, getById, create, update, remove};
